@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!--
+    Content-Security-Policy: scripts may only come from this site and Google sign-in.
+    Inline scripts are NOT allowed, which is the main protection against XSS.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob:; connect-src 'self' https://www.googleapis.com https://accounts.google.com; frame-src https://accounts.google.com blob:; object-src blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#2b2a6f">
+  <title>Mohite Family Hub</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="locked">
+
+  <!-- ===== App lock screen ===== -->
+  <div id="lock" class="lock-screen" hidden>
+    <form id="lock-form" class="lock-card" autocomplete="off">
+      <div class="lock-logo">M</div>
+      <h1>Mohite Family Hub</h1>
+      <p class="muted" id="lock-msg">Enter your family PIN to open the vault</p>
+      <input id="lock-pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="12" placeholder="••••••" aria-label="Family PIN" autocomplete="off" required>
+      <input id="lock-pin2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="12" placeholder="Repeat PIN" aria-label="Repeat new PIN" autocomplete="off" hidden>
+      <button class="btn btn-primary btn-block" type="submit">Unlock</button>
+      <p id="lock-error" class="form-error" role="alert"></p>
+      <button type="button" id="lock-forgot" class="link-btn">Forgot PIN?</button>
+    </form>
+  </div>
+
+  <!-- ===== Main app ===== -->
+  <div id="app" hidden>
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#/home">
+        <span class="brand-logo">M</span>
+        <span class="brand-text"><strong id="brand-name">Mohite Family</strong><small>Family Hub</small></span>
+      </a>
+      <nav id="nav" class="nav"></nav>
+      <div class="sidebar-foot">
+        <button class="drive-chip" id="drive-chip" data-action="drive.chip" type="button"></button>
+        <button class="btn btn-ghost btn-block" data-action="app.lock" type="button" id="btn-lock">Lock now</button>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" data-action="nav.close"></div>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" data-action="nav.open" aria-label="Open menu" id="btn-menu"></button>
+        <h2 id="page-title">Home</h2>
+        <div class="topbar-right">
+          <span class="sync-chip" id="sync-chip" role="status"></span>
+          <button class="icon-btn" data-action="theme.toggle" id="btn-theme" aria-label="Toggle light/dark theme"></button>
+        </div>
+      </header>
+      <main id="view" tabindex="-1"></main>
+    </div>
+
+    <nav class="tabbar" id="tabbar" aria-label="Quick navigation"></nav>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" aria-live="polite"></div>
+  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+
+  <noscript><p style="padding:2rem;font-family:sans-serif">Mohite Family Hub needs JavaScript to run.</p></noscript>
+
+  <script src="js/config.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/idb.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/security.js"></script>
+  <script src="js/drive.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/files.js"></script>
+  <script src="js/sample.js"></script>
+  <script src="js/views/home.js"></script>
+  <script src="js/views/family.js"></script>
+  <script src="js/views/docs.js"></script>
+  <script src="js/views/health.js"></script>
+  <script src="js/views/kids.js"></script>
+  <script src="js/views/tree.js"></script>
+  <script src="js/views/finance.js"></script>
+  <script src="js/views/legacy.js"></script>
+  <script src="js/views/events.js"></script>
+  <script src="js/views/settings.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
